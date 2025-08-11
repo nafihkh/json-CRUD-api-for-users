@@ -1,0 +1,86 @@
+// let Name = document.getElementById("name");
+// let email = document.getElementById("email");
+// let age = document.getElementById("age");
+// let saveBtn = document.getElementById("save");
+// let cancelBtn = document.getElementById("cancel");
+// let userList = document.getElementById("userList");
+// let userlists = JSON.parse(localStorage.getItem('userlist')) || [];
+// function saveItem(){
+//     if(Name.value == "" || email.value == "" || age.value == ""){
+//         alert("Please Enter the valid information")
+//     }
+//     else {
+//         let userlist = {
+//             name:Name.value,
+//             email:email.value,
+//             age:age.value,
+//         }
+//         if (editIndex !== null) {
+//         userlists[editIndex] = userlist; // Update
+//         editIndex = null;
+//         saveBtn.textContent = "Save";
+//         } else {
+//             userlists.push(userlist); // Add
+//         }
+//         localStorage.setItem('userlist', JSON.stringify(userlists));
+//         createuserList();
+//         Name.value = "";
+//         email.value = "";
+//         age.value = "";
+//     }
+// }
+// function createuserList(){
+//     userList.innerHTML = "";
+//     userlists.forEach((userlist,index)=>{
+//         let tr = document.createElement("tr");
+//         userList.append(tr);
+//         let slNo = document.createElement("td");
+//         tr.append(slNo);
+//         let nameShow = document.createElement("td");
+//         tr.append(nameShow);
+//         let emailShow = document.createElement("td");
+//         tr.append(emailShow);
+//         let ageShow =document.createElement("td");
+//         tr.append(ageShow);
+//         let Buttons = document.createElement("td");
+//         tr.append(Buttons);
+//         let edit = document.createElement("button");
+//         let remove = document.createElement("button");
+//         remove.textContent = 'Delete';
+//         edit.textContent = 'Edit';
+//         edit.classList.add('btn','btn-warning','btn-sm','editbutton');
+//         remove.classList.add('btn','btn-danger','btn-sm');
+//         edit.addEventListener('click', () => editlist(userlist, index))
+//         remove.addEventListener('click', () => deleteuserDetails(index))
+//         Buttons.append(edit);
+//         Buttons.append(remove);
+//         slNo.textContent = index + 1;
+//         nameShow.textContent = userlist.name;
+//         emailShow.textContent = userlist.email;
+//         ageShow.textContent = userlist.age;
+
+//     })
+// }
+// saveBtn.addEventListener('click',saveItem)
+// cancelBtn.addEventListener('click', () =>{
+//     Name.value = "";
+//     email.value = "";
+//     age.value = "";
+//     editIndex = null;
+//     saveBtn.textContent = "Save";
+// })
+// function editlist(userlist, index) {
+//     Name.value = userlist.name;
+//     email.value = userlist.email;
+//     age.value = userlist.age;
+//     editIndex = index;
+//     saveBtn.textContent = "Update";
+// }
+// function deleteuserDetails(index) {
+//     if (confirm("Are you sure you want to delete this?")) {
+//         userlists.splice(index, 1);         
+//         localStorage.setItem('userlist', JSON.stringify(userlists));   
+//         createuserList();                                                    
+//     }
+// }
+// createuserList();
